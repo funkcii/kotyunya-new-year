@@ -7,7 +7,7 @@ content.photos.forEach((photo, index) => {
   card.style.setProperty('--tilt', index % 2 ? '1.4deg' : '-1.5deg');
   card.style.setProperty('--delay', `${(index % 3) * 90}ms`);
   card.setAttribute('aria-label', `Открыть фотографию: ${photo.caption}`);
-  card.innerHTML = `<span class="polaroid__image"><img src="${photo.image}" alt="${photo.alt}" loading="lazy"></span><span class="polaroid__caption">${photo.caption}</span><span class="polaroid__number">0${index + 1}</span>`;
+  card.innerHTML = `<span class="polaroid__image"><img src="${photo.image}" alt="${photo.alt}" loading="lazy"></span><span class="polaroid__caption">${photo.caption}</span>`;
   card.addEventListener('click', () => {
     const dialog = document.querySelector('#lightbox');
     dialog.querySelector('img').src = photo.image;
@@ -18,7 +18,7 @@ content.photos.forEach((photo, index) => {
   gallery.append(card);
 });
 
-document.querySelector('#reasons').innerHTML = content.reasons.map((reason, i) => `<article class="reason reveal" style="--delay:${i * 75}ms"><span class="reason__number">0${i + 1}</span><p>${reason}</p><span class="reason__heart">♡</span></article>`).join('');
+document.querySelector('#reasons').innerHTML = content.reasons.map((reason, i) => `<article class="reason reveal" style="--delay:${i * 75}ms"><p>${reason}</p><span class="reason__heart">♡</span></article>`).join('');
 document.querySelector('#letter-message').textContent = content.letter;
 document.querySelector('#letter-sign').textContent = content.letterSign;
 const letterVideo = document.querySelector('#letter-video');
