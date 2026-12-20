@@ -1,4 +1,5 @@
-import { content } from './content.js';
+import './content.js';
+const content = window.siteContent;
 
 const gallery = document.querySelector('#gallery');
 content.photos.forEach((photo, index) => {
@@ -69,3 +70,32 @@ if ('IntersectionObserver' in window) {
   }), { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 } else document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+
+const steps = [...document.querySelectorAll('.site-step')];
+const previousButton = document.querySelector('#step-prev');
+const nextButton = document.querySelector('#step-next');
+const startButton = document.querySelector('#step-start');
+const dots = [...document.querySelectorAll('.step-nav__dots i')];
+if (steps.length && previousButton && nextButton && startButton) {
+  let activeStep = 0;
+  function showStep(index) {
+    const direction = index >= activeStep ? 'forward' : 'backward';
+    activeStep = Math.max(0, Math.min(steps.length - 1, index));
+    steps.forEach((step, stepIndex) => {
+      const active = stepIndex === activeStep;
+      step.classList.toggle('is-active', active);
+      step.classList.remove('step-forward', 'step-backward');
+      if (active) step.classList.add(direction === 'forward' ? 'step-forward' : 'step-backward');
+      step.setAttribute('aria-hidden', String(!active));
+      if ('inert' in step) step.inert = !active;
+    });
+    previousButton.disabled = activeStep === 0;
+    nextButton.innerHTML = activeStep === steps.length - 1 ? 'Сначала <span aria-hidden="true">↺</span>' : 'Вперёд <span aria-hidden="true">→</span>';
+    dots.forEach((dot, dotIndex) => dot.classList.toggle('is-current', dotIndex === activeStep));
+    document.querySelector('.step-nav__dots').setAttribute('aria-label', `Экран ${activeStep + 1} из ${steps.length}`);
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  previousButton.addEventListener('click', () => showStep(activeStep - 1));
+  nextButton.addEventListener('click', () => showStep(activeStep === steps.length - 1 ? 0 : activeStep + 1));
+  startButton.addEventListener('click', () => showStep(1));
+}
