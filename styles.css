@@ -51,3 +51,14 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#b39a7024 50%,trans
 .envelope--video .envelope__paper{z-index:1}
 .envelope--video.is-open .envelope__paper{z-index:4}
 @media(min-width:850px){.letter-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;align-items:start}.letter-item{max-width:none}.letter-item .envelope{width:min(100%,330px)}}
+
+
+/* Ровная галерея и лёгкая зимняя фактура фона. */
+.gallery { align-items: stretch; }
+.polaroid { display: flex; flex-direction: column; transform: none; }
+.polaroid:nth-child(3n), .polaroid:nth-child(2), .polaroid:nth-child(5) { margin-top: 0; }
+.polaroid:hover { transform: translateY(-4px); }
+.polaroid__image { flex: 0 0 auto; }
+.polaroid__caption { min-height: 3.7em; }
+.moments { background-color: #f6f2ec; background-image: radial-gradient(ellipse at 8% 12%, #b39a7015, transparent 34%), radial-gradient(ellipse at 92% 46%, #52645a10, transparent 36%), radial-gradient(ellipse at 18% 88%, #783f4609, transparent 30%); }
+.things { background-image: radial-gradient(ellipse at 92% 8%, #b39a7014, transparent 35%), radial-gradient(ellipse at 7% 72%, #52645a0d, transparent 32%); }
