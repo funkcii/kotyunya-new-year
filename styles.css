@@ -62,3 +62,35 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#b39a7024 50%,trans
 .polaroid__caption { min-height: 3.7em; }
 .moments { background-color: #f6f2ec; background-image: radial-gradient(ellipse at 8% 12%, #b39a7015, transparent 34%), radial-gradient(ellipse at 92% 46%, #52645a10, transparent 36%), radial-gradient(ellipse at 18% 88%, #783f4609, transparent 30%); }
 .things { background-image: radial-gradient(ellipse at 92% 8%, #b39a7014, transparent 35%), radial-gradient(ellipse at 7% 72%, #52645a0d, transparent 32%); }
+
+
+/* Лёгкая бумажная фактура по всему сайту. */
+body{background-color:#f5f0e9;background-image:radial-gradient(ellipse at 10% 12%,#b49a7a12,transparent 35%),radial-gradient(ellipse at 92% 78%,#783f4609,transparent 38%),repeating-linear-gradient(0deg,#493b3504 0 1px,transparent 1px 5px)}
+.section,.letter-section,.ending{background-image:radial-gradient(ellipse at 5% 8%,#fffaf056,transparent 38%),radial-gradient(ellipse at 94% 82%,#783f4608,transparent 42%),repeating-linear-gradient(135deg,#493b3503 0 1px,transparent 1px 7px)}
+.intro{background-image:radial-gradient(ellipse at 50% 70%,#e8ddd12b,transparent 56%),repeating-linear-gradient(135deg,#783f4605 0 1px,transparent 1px 9px)}
+.things{background-color:#eee5dc;background-image:radial-gradient(ellipse at 92% 8%,#b39a7014,transparent 35%),radial-gradient(ellipse at 7% 72%,#52645a0d,transparent 32%),repeating-linear-gradient(45deg,#493b3504 0 1px,transparent 1px 8px)}
+.envelope__body{background-color:#ead9c8;background-image:radial-gradient(circle,#fff8eb4a 0 1px,transparent 1.4px),repeating-linear-gradient(135deg,#fff8eb18 0 2px,transparent 2px 9px);background-size:15px 15px,auto;border:1px solid #b7966d;box-shadow:0 14px 34px #493b3517,0 0 0 5px #fffaf080,inset 0 0 0 5px #fffaf04d}
+.envelope__body:before{background-color:#d9bfa9;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#a33e4a66 calc(50% - 1px),#a33e4a66 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(0deg,transparent calc(50% - 1px),#a33e4a66 calc(50% - 1px),#a33e4a66 calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle,#fff8eb45 0 1px,transparent 1.4px);background-size:auto,auto,14px 14px}
+.envelope__flap{background-color:#d6b9af;background-image:linear-gradient(145deg,#fff8eb45,transparent 65%);border-top:1px solid #fff9ee90}
+.envelope__flap:after{content:'❄';position:absolute;left:50%;top:26%;transform:translateX(-50%);color:#fff3dc;font:22px var(--serif);text-shadow:0 1px 2px #783f4666}
+.envelope__seal{background:radial-gradient(circle at 35% 30%,#b66062,var(--wine) 70%);box-shadow:0 2px 5px #493b3540;border:1px solid #e8c7a8;color:#fff4e8}
+.envelope--video{width:min(88vw,390px);aspect-ratio:1.22}
+.envelope--video .envelope__body{background-color:#dce4d8;background-image:radial-gradient(circle,#fffdf15a 0 1px,transparent 1.4px),repeating-linear-gradient(135deg,#fffdf11c 0 2px,transparent 2px 9px);background-size:15px 15px,auto}
+.envelope--video .envelope__body:before{background-color:#cddbc9;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#783f4655 calc(50% - 1px),#783f4655 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(0deg,transparent calc(50% - 1px),#783f4655 calc(50% - 1px),#783f4655 calc(50% + 1px),transparent calc(50% + 1px))}
+.envelope--video .envelope__flap{background-color:#bfcfbd}
+.envelope--video .envelope__flap:after{content:'✦';color:#fff7e2}
+.envelope--video .envelope__paper{padding:18px 18px 14px}
+.envelope--video .letter-video{flex:1 1 auto;min-height:145px;margin-top:10px;background:#302d2b}
+.envelope--video .letter-video video{object-fit:contain;background:#302d2b}
+@media(min-width:850px){.envelope--video{width:min(100%,390px)}}
+.site-step{display:none;min-height:100svh;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+.site-step.is-active{display:block;animation:step-appear .35s ease both}
+.intro.site-step.is-active{display:flex}
+.ending.site-step.is-active{display:block}
+.step-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;min-height:64px;padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f5f0e9ef;border-top:1px solid #783f461c;backdrop-filter:blur(12px)}
+.step-nav__button{min-width:94px;min-height:42px;padding:0 14px;border:1px solid #783f4628;border-radius:30px;background:#fffaf0;color:var(--wine);font:500 12px var(--sans);cursor:pointer;transition:background .2s,transform .2s}.step-nav__button:not(:disabled):active{transform:scale(.96)}.step-nav__button:disabled{opacity:.42;cursor:default}
+.step-nav__dots{display:flex;align-items:center;gap:7px}.step-nav__dots i{display:block;width:6px;height:6px;border-radius:50%;background:#c9b8aa;transition:transform .2s,background .2s}.step-nav__dots i.is-current{background:var(--wine);transform:scale(1.45)}
+@keyframes step-appear{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.site-step.is-active.step-forward{animation:page-from-right .42s cubic-bezier(.2,.72,.24,1) both}.site-step.is-active.step-backward{animation:page-from-left .42s cubic-bezier(.2,.72,.24,1) both}
+@keyframes page-from-right{from{opacity:.55;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}@keyframes page-from-left{from{opacity:.55;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.site-step.is-active.step-forward,.site-step.is-active.step-backward{animation:none}.step-nav__button,.step-nav__dots i{transition:none}}
