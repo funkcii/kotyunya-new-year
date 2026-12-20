@@ -14,31 +14,28 @@
   </head>
   <body>
     <main>
-      <section class="intro" id="home" aria-labelledby="intro-title">
+      <section class="intro site-step is-active" data-step="0" id="home" aria-labelledby="intro-title">
         <div class="winter-garland" aria-hidden="true"><span>✧</span><i></i><span>✦</span><i></i><span>✧</span><i></i><span>✦</span><i></i><span>✧</span></div>
         <span class="intro__eyebrow">маленький подарок · только для тебя</span>
         <span class="intro__flower" aria-hidden="true">❄</span>
         <span class="snowflake snowflake--a" aria-hidden="true">❄</span><span class="snowflake snowflake--b" aria-hidden="true">✧</span><span class="snowflake snowflake--c" aria-hidden="true">❄</span><span class="snowflake snowflake--d" aria-hidden="true">✦</span><span class="snowflake snowflake--e" aria-hidden="true">❄</span>
         <h1 id="intro-title">Для моей<br /><em>самой любимой.</em></h1>
         <p>Немного нашей истории.</p>
-        <a class="button button--dark" href="#moments">Открыть <span aria-hidden="true">♥</span></a>
+        <button class="button button--dark" id="step-start" type="button">Открыть <span aria-hidden="true">♥</span></button>
         <span class="intro__foot">СОХРАНИ ЭТО ТЕПЛО <span>↓</span></span>
       </section>
-
-      <section class="section moments" id="moments" aria-labelledby="moments-title">
+      <section class="section moments site-step" data-step="1" id="moments" aria-labelledby="moments-title">
         <div class="section__heading reveal"><span class="eyebrow">наши воспоминания</span><h2 id="moments-title">Наши маленькие <em>моменты</em></h2><p>Обычные дни, которые стали особенными.</p></div>
         <div class="gallery" id="gallery"></div>
         <p class="tiny-note">и впереди ещё столько нашего <span>♡</span></p>
         <div class="winter-divider" aria-hidden="true">❄ <span>✦</span> ❄</div>
       </section>
-
-      <section class="section things" id="things" aria-labelledby="things-title">
+      <section class="section things site-step" data-step="2" id="things" aria-labelledby="things-title">
         <div class="section__heading reveal"><span class="eyebrow">просто потому что</span><h2 id="things-title">То, что я <em>в тебе люблю</em></h2><p>Вещи, которые хочется замечать снова и снова.</p></div>
         <div class="reasons" id="reasons"></div>
         <div class="winter-divider" aria-hidden="true">❄ <span>✦</span> ❄</div>
       </section>
-
-      <section class="letter-section" id="letter" aria-labelledby="letter-title">
+      <section class="letter-section site-step" data-step="3" id="letter" aria-labelledby="letter-title">
         <div class="letter-inner">
           <div class="section__heading reveal"><span class="eyebrow">на случай, если соскучишься</span><h2 id="letter-title">Когда захочется<br /><em>почувствовать меня рядом</em></h2><p>Здесь спрятано одно маленькое письмо.</p></div>
           <div class="letter-items">
@@ -62,8 +59,7 @@
           <div class="winter-divider winter-divider--letter" aria-hidden="true">❄ <span>✦</span> ❄</div>
         </div>
       </section>
-
-      <footer class="ending" id="ending">
+      <footer class="ending site-step" data-step="4" id="ending">
         <div class="ending__garland" aria-hidden="true">❧ <span>✧</span> ❧ <span>❄</span> ❧ <span>✧</span> ❧</div>
         <span class="eyebrow">впереди — наша следующая глава</span>
         <h2>Продолжение <em>следует…</em></h2>
@@ -73,7 +69,11 @@
         <span class="ending__heart">♥</span>
       </footer>
     </main>
-
+    <nav class="step-nav" aria-label="Перелистывание сайта">
+      <button class="step-nav__button" id="step-prev" type="button" disabled><span aria-hidden="true">←</span> Назад</button>
+      <div class="step-nav__dots" aria-label="Экран 1 из 5"><i class="is-current"></i><i></i><i></i><i></i><i></i></div>
+      <button class="step-nav__button" id="step-next" type="button">Вперёд <span aria-hidden="true">→</span></button>
+    </nav>
     <dialog class="lightbox" id="lightbox" aria-label="Фотография крупным планом"><button class="lightbox__close" aria-label="Закрыть">×</button><img alt="" /><p></p></dialog>
   </body>
 </html>
