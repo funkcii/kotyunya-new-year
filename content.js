@@ -1,6 +1,6 @@
 // Меняйте подписи, тексты и названия файлов только здесь.
 // Положите свои фотографии в assets/photos/ и укажите имя файла ниже.
-export const content = {
+export const content = window.siteContent = {
   pageTitle: 'Для моей любимой',
   photos: [
     { image: 'assets/photos/moment-01.jpg', caption: 'Какие мы тут счастливые)', alt: 'Мы вдвоём под новогодними огнями' },
